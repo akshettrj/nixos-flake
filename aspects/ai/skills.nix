@@ -10,4 +10,5 @@ inputs.mcp_python.skills
     caveman-review = "${inputs.caveman_skill}/skills/caveman-review";
     caveman-stats = "${inputs.caveman_skill}/skills/caveman-stats";
     improve = "${inputs.improve_skill}/skills/improve";
+    i-have-adhd = "${inputs.i_have_adhd_skill}/skills/i-have-adhd";
 }

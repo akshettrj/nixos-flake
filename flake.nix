@@ -128,6 +128,12 @@
             flake = false;
         };
 
+        # Pinned to a vetted commit; bump the rev deliberately after re-reviewing.
+        i_have_adhd_skill = {
+            url = "github:ayghri/i-have-adhd/f3e783bae5f4820416492091b3abeb670616c23a";
+            flake = false;
+        };
+
         llm-agents.url = "github:numtide/llm-agents.nix";
 
         # reVC (re Vice City) engine source. Not a flake and no longer packaged
