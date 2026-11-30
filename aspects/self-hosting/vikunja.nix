@@ -12,6 +12,24 @@
         {
             enable = lib.mkEnableOption "Vikunja";
 
+            package = lib.mkOption {
+                type = lib.types.package;
+                default = pkgs.vikunja;
+                defaultText = "pkgs.vikunja";
+                description = "Vikunja package to run.";
+            };
+
+            skip_frontend_tests = lib.mkOption {
+                type = lib.types.bool;
+                default = true;
+                description = ''
+                    Build the frontend without its vitest suite. Under emulated
+                    aarch64 builds a few tests exceed their 5s/10s timeouts, and the
+                    frontend is rarely in the binary cache for a fresh nixpkgs pin.
+                    Turn off to run the tests again.
+                '';
+            };
+
             frontend_hostname = lib.mkOption {
                 type = lib.types.str;
                 description = "Frontend hostname advertised by Vikunja.";
@@ -68,6 +86,15 @@
 
             services.vikunja = {
                 enable = true;
+                # `vikunja` copies `finalAttrs.frontend` in prePatch, so overriding
+                # that attribute is enough to swap the frontend it embeds.
+                package =
+                    if biryani_vikunja.skip_frontend_tests then
+                        biryani_vikunja.package.overrideAttrs (previous: {
+                            frontend = previous.frontend.overrideAttrs { doCheck = false; };
+                        })
+                    else
+                        biryani_vikunja.package;
                 frontendHostname = biryani_vikunja.frontend_hostname;
                 frontendScheme = biryani_vikunja.frontend_scheme;
                 port = biryani_vikunja.port;
