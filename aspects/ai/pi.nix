@@ -18,10 +18,7 @@
             programs.pi-coding-agent = {
                 enable = true;
                 package = pkgs.llm-agents.pi;
-                context = ''
-                    - On every iteration, send the user a concise list of next steps, including progress updates and the final response.
-                    - Other than MPVs, ensure that the code generated is scalable, maintainable and easily extensible.
-                '';
+                context = builtins.readFile ./global-instructions.md;
                 settings = {
                     theme = "dark";
                     quietStartup = true;

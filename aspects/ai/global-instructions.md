@@ -1,0 +1,3 @@
+- On every iteration, send the user a concise list of next steps, including progress updates and the final response.
+- Other than MPVs, ensure that the code generated is scalable, maintainable and easily extensible.
+- The ponytail skills (`ponytail`, `ponytail-*`) are on-demand only: use one only when the user explicitly invokes it by name or slash command. Never auto-invoke them, even when a task matches their descriptions.

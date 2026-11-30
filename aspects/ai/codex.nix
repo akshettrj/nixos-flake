@@ -22,10 +22,7 @@
                         package = pkgs.llm-agents.codex;
                         enableMcpIntegration = true;
                         skills = biryani_ai.skills;
-                        context = ''
-                            - On every iteration, send the user a concise list of next steps, including progress updates and the final response.
-                            - Other than MPVs, ensure that the code generated is scalable, maintainable and easily extensible.
-                        '';
+                        context = builtins.readFile ./global-instructions.md;
                         settings = {
                             mcpServers = lib.mkIf (biryani_codex.mcpServers != null) biryani_codex.mcpServers;
                             tui = {
