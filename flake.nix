@@ -134,6 +134,13 @@
             flake = false;
         };
 
+        # Pinned to a vetted commit; bump the rev deliberately after re-reviewing.
+        # Only skills/ is used; the repo's hooks/band plugin code is not installed.
+        ponytail_skill = {
+            url = "github:DietrichGebert/ponytail/ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10";
+            flake = false;
+        };
+
         llm-agents.url = "github:numtide/llm-agents.nix";
 
         # reVC (re Vice City) engine source. Not a flake and no longer packaged

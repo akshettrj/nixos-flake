@@ -11,4 +11,10 @@ inputs.mcp_python.skills
     caveman-stats = "${inputs.caveman_skill}/skills/caveman-stats";
     improve = "${inputs.improve_skill}/skills/improve";
     i-have-adhd = "${inputs.i_have_adhd_skill}/skills/i-have-adhd";
+    ponytail = "${inputs.ponytail_skill}/skills/ponytail";
+    ponytail-audit = "${inputs.ponytail_skill}/skills/ponytail-audit";
+    ponytail-debt = "${inputs.ponytail_skill}/skills/ponytail-debt";
+    ponytail-gain = "${inputs.ponytail_skill}/skills/ponytail-gain";
+    ponytail-help = "${inputs.ponytail_skill}/skills/ponytail-help";
+    ponytail-review = "${inputs.ponytail_skill}/skills/ponytail-review";
 }

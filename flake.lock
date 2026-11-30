@@ -2060,6 +2060,23 @@
         "type": "github"
       }
     },
+    "ponytail_skill": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1795314718,
+        "narHash": "sha256-5m6JW3U6EMYUg4YVLh7nRRTWGY3shrFQ0wK0bediVFc=",
+        "owner": "DietrichGebert",
+        "repo": "ponytail",
+        "rev": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+        "type": "github"
+      },
+      "original": {
+        "owner": "DietrichGebert",
+        "repo": "ponytail",
+        "rev": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+        "type": "github"
+      }
+    },
     "pre-commit-hooks": {
       "inputs": {
         "flake-compat": "flake-compat_2",
@@ -2224,6 +2241,7 @@
         "nixur": "nixur",
         "nur": "nur",
         "odesli": "odesli",
+        "ponytail_skill": "ponytail_skill",
         "private_secrets": "private_secrets",
         "quickshell": "quickshell",
         "revc_src": "revc_src",
