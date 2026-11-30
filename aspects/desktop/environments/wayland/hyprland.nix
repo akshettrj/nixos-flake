@@ -358,6 +358,12 @@
                           debug = {
                             vfr = false,
                           },
+                          render = {
+                            -- Since Hyprland aabab87c, fullscreen surfaces are offered HDR, so
+                            -- browsers/mpv submit HDR and auto HDR flips the Samsung into its
+                            -- HDR picture mode. Keep outputs in SDR and tonemap instead.
+                            cm_auto_hdr = 0,
+                          },
                           misc = {
                             disable_hyprland_logo = true,
                             disable_splash_rendering = true,
