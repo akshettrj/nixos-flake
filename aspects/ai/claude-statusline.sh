@@ -28,6 +28,11 @@ cat_ne(){ local out="" a
   printf %s "$out"; }
 bool_map(){ case "$1" in [Tt][Rr][Uu][Ee]) printf %s "$2" ;; *) printf %s "$3" ;; esac; }
 basename_of(){ local p="${1//\\//}"; printf %s "${p##*/}"; }
+# counts characters from the UTF-8 bytes: Git Bash counts an emoji as two
+cut_to(){ local LC_ALL=C s=$1 n=$2 e=$3 i=0 c=0 o
+  while [ $i -lt ${#s} ]; do printf -v o %d "'${s:$i:1}"
+    if [ $(( o & 192 )) -ne 128 ]; then [ $c -eq "$n" ] && break; c=$((c+1)); fi; i=$((i+1)); done
+  printf %s "${s:0:$i}"; [ $i -lt ${#s} ] && [ "$e" = "1" ] && printf '…'; }
 # no index.lock, so git status never blocks Claude's own git work
 export GIT_OPTIONAL_LOCKS=0
 git_q(){ local b a o
@@ -119,7 +124,8 @@ while IFS= read -r _l; do F+=("$_l"); done < <(printf %s "$input" | jq -r '
   ((try (.workspace.git_worktree // "") catch "") | if type == "object" or type == "array" then tojson elif type == "string" then gsub("[\r\n]"; " ") else . end),   # F_workspace_git_worktree
   ((try (.pr.number // "") catch "") | if type == "object" or type == "array" then tojson elif type == "string" then gsub("[\r\n]"; " ") else . end),   # F_pr_number
   ((try (.workspace.repo.owner // "") catch "") | if type == "object" or type == "array" then tojson elif type == "string" then gsub("[\r\n]"; " ") else . end),   # F_workspace_repo_owner
-  ((try (.workspace.repo.name // "") catch "") | if type == "object" or type == "array" then tojson elif type == "string" then gsub("[\r\n]"; " ") else . end)   # F_workspace_repo_name
+  ((try (.workspace.repo.name // "") catch "") | if type == "object" or type == "array" then tojson elif type == "string" then gsub("[\r\n]"; " ") else . end),   # F_workspace_repo_name
+  ((try (.session_id // "") catch "") | if type == "object" or type == "array" then tojson elif type == "string" then gsub("[\r\n]"; " ") else . end)   # F_session_id
 ' | tr -d '\r')
 F_model_display_name=${F[0]}
 F_effort_level=${F[1]}
@@ -139,11 +145,17 @@ F_workspace_git_worktree=${F[14]}
 F_pr_number=${F[15]}
 F_workspace_repo_owner=${F[16]}
 F_workspace_repo_name=${F[17]}
+F_session_id=${F[18]}
 GD=$(printf %s "$input" | jq -r '.workspace.current_dir // .cwd // ""' | tr -d '\r')
 
 # ---------- segments ----------
 A1L=()
 P1L=()
+v1l0="$(cut_to "$F_session_id" 6 0)"
+if [ -n "$v1l0" ]; then
+  A1L+=("${C_dim}󰐣 ${C_dim}${v1l0}${R}")
+  P1L+=("󰐣 ${v1l0}")
+fi
 v1l1="$(strip_paren "$F_model_display_name")"
 if [ -n "$v1l1" ]; then
   A1L+=("${C_accent}󰚩 ${C_accent}${v1l1}${R}")
