@@ -2111,11 +2111,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796053064,
-        "narHash": "sha256-4cEaOycf/6wmRV2L/V0OnSKATZI65iL7D+azoxXcpVo=",
+        "lastModified": 1796082473,
+        "narHash": "sha256-6WoJTh39JpfTtJ62K3zjJjL+391446vXagK4+fwPVO8=",
         "ref": "refs/heads/main",
-        "rev": "50b8526a0516548129e4dd2ee666b961b1bcfb05",
-        "revCount": 114,
+        "rev": "b4b3b18a4a385e7bc3a542e3b56cb421370981b5",
+        "revCount": 115,
         "type": "git",
         "url": "ssh://git@github.com/akshettrj/nixos_flake_secrets.git"
       },
@@ -2664,11 +2664,11 @@
         "nixpkgs": "nixpkgs_20"
       },
       "locked": {
-        "lastModified": 1796067347,
-        "narHash": "sha256-TOhfVR+uf+vOcq3KKMiOGJnQ2nt7fM3UOvZgMSb4B7g=",
+        "lastModified": 1796115607,
+        "narHash": "sha256-uAYXPHCAZw5o7o6lqSsa8CVh/d1ae09QvWXBQ9WKE7A=",
         "owner": "wuphf-rs",
         "repo": "wuphf-ai",
-        "rev": "9a5d6ec5bf86fec16fc1ec5ef06e0dc27b7120f9",
+        "rev": "9b4dc7d67db6f31df74d0a15ecf090473da3dcaa",
         "type": "github"
       },
       "original": {
