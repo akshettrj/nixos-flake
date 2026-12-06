@@ -143,6 +143,11 @@
 
         llm-agents.url = "github:numtide/llm-agents.nix";
 
+        # Rust re-implementation of the Nix client, the default evaluator of the
+        # deploy commands (aspects/shell/home/deploy). Pinned to a release while
+        # the project is young; nixpkgs is not followed so cache.numtide.com hits.
+        iets.url = "github:numtide/iets/v0.3.0";
+
         # reVC (re Vice City) engine source. Not a flake and no longer packaged
         # in nixpkgs, so it is pinned here as a plain source tree and built by
         # the local overlay (see parts/overlays.nix + aspects/revc/package.nix).
