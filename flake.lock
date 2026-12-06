@@ -118,11 +118,11 @@
         "nixpkgs": "nixpkgs_16"
       },
       "locked": {
-        "lastModified": 1795688525,
-        "narHash": "sha256-KW/M5knDoUo2Eplez2bC/HhLgsorIbb4AQ4WkIEhQYo=",
+        "lastModified": 1796381235,
+        "narHash": "sha256-HJohH8V5lH3OWPUJS73AQD+NsKHHeH+zA1qsOZ54kco=",
         "ref": "refs/heads/main",
-        "rev": "e299328fac4b3d449fa8bca9e46a9c606d050ac7",
-        "revCount": 29,
+        "rev": "1ccfa70c657e84072b9db83d725f9f0a49c063b4",
+        "revCount": 33,
         "type": "git",
         "url": "ssh://git@github.com/Propheci/bee.dl.git"
       },
@@ -188,6 +188,21 @@
         "owner": "ipetkov",
         "repo": "crane",
         "rev": "73b980519cefc727a5f6cc8e5c0947a2f9be6edd",
+        "type": "github"
+      },
+      "original": {
+        "owner": "ipetkov",
+        "repo": "crane",
+        "type": "github"
+      }
+    },
+    "crane_2": {
+      "locked": {
+        "lastModified": 1796168165,
+        "narHash": "sha256-YWX0RjFUUEPLpV0YAtHc9YNWkcR8Y7RDJ97E5Dmo5gE=",
+        "owner": "ipetkov",
+        "repo": "crane",
+        "rev": "5b11710bb76ad7a97764dc630775a89d34d8c019",
         "type": "github"
       },
       "original": {
@@ -2111,11 +2126,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1796082473,
-        "narHash": "sha256-6WoJTh39JpfTtJ62K3zjJjL+391446vXagK4+fwPVO8=",
+        "lastModified": 1796381271,
+        "narHash": "sha256-EIzci4aBQl2/fG8bSqRwiTgB9zd98q9AC/ogjRo0BBo=",
         "ref": "refs/heads/main",
-        "rev": "b4b3b18a4a385e7bc3a542e3b56cb421370981b5",
-        "revCount": 115,
+        "rev": "60236c985efb070f0fc06939a4e34160d38a97f9",
+        "revCount": 119,
         "type": "git",
         "url": "ssh://git@github.com/akshettrj/nixos_flake_secrets.git"
       },
@@ -2661,14 +2676,15 @@
     },
     "wuphf": {
       "inputs": {
+        "crane": "crane_2",
         "nixpkgs": "nixpkgs_20"
       },
       "locked": {
-        "lastModified": 1796115607,
-        "narHash": "sha256-uAYXPHCAZw5o7o6lqSsa8CVh/d1ae09QvWXBQ9WKE7A=",
+        "lastModified": 1796548595,
+        "narHash": "sha256-IK2Zm3PBhi72vPH1+/iAnFUWS2QakrLOQjBCrb1JAV4=",
         "owner": "wuphf-rs",
         "repo": "wuphf-ai",
-        "rev": "9b4dc7d67db6f31df74d0a15ecf090473da3dcaa",
+        "rev": "5685a4908662d5f77d8c5e7e8fb76ef31f692871",
         "type": "github"
       },
       "original": {
