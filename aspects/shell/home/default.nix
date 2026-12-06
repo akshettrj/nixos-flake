@@ -4,7 +4,7 @@
         ./bash.nix
         ./fish.nix
         ./nushell.nix
-        ./remote-deploy.nix
+        ./deploy
         ./zsh
 
         ./utils

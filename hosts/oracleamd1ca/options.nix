@@ -170,6 +170,7 @@ in
         shells = {
             main = "zsh";
             aliases = import ../../aspects/shell/aliases.nix;
+            deploy.iets.enable = false;
             bash.enable = true;
             fish.enable = false;
             nushell.enable = false;

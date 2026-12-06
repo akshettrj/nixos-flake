@@ -447,6 +447,7 @@ in
         shells = {
             main = "zsh";
             aliases = import ../../aspects/shell/aliases.nix;
+            deploy.iets.enable = true;
             bash.enable = true;
             fish.enable = false;
             nushell.enable = true;

@@ -2,6 +2,7 @@
     config.biryani.shells = {
         aliases = biryani.shells.aliases;
         bash.enable = biryani.shells.bash.enable;
+        deploy.iets.enable = biryani.shells.deploy.iets.enable;
         eza.enable = biryani.shells.eza.enable;
         fish.enable = biryani.shells.fish.enable;
         fzf.enable = biryani.shells.fzf.enable;
