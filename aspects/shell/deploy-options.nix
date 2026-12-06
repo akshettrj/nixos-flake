@@ -4,8 +4,7 @@
     options.biryani.shells.deploy = {
         iets.enable = lib.mkEnableOption ''
             iets (a Rust re-implementation of the Nix client) for the config
-            deploy commands. When enabled they build the configuration with
-            iets by default (`--nix` opts out per run); when disabled they use
-            nix and their `--iets` flag fails'';
+            deploy commands. Their `--iets` flag builds the configuration with
+            iets instead of nix; without this option the flag fails'';
     };
 }

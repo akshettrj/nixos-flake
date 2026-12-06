@@ -143,8 +143,8 @@
 
         llm-agents.url = "github:numtide/llm-agents.nix";
 
-        # Rust re-implementation of the Nix client, the default evaluator of the
-        # deploy commands (aspects/shell/home/deploy). Pinned to a release while
+        # Rust re-implementation of the Nix client, behind the deploy commands'
+        # `--iets` flag (aspects/shell/home/deploy). Pinned to a release while
         # the project is young; nixpkgs is not followed so cache.numtide.com hits.
         iets.url = "github:numtide/iets/v0.3.0";
 

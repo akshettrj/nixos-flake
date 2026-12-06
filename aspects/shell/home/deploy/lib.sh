@@ -3,13 +3,10 @@
 
 CONFIG_FLAKE="${CONFIG_FLAKE:-$HOME/.config/nixos-flake}"
 
-# What builds the configuration: "iets" by default where it is enabled, else
-# "nix". --iets / --nix override it per run.
-if [ -n "${IETS_BIN:-}" ]; then
-    evaluator="iets"
-else
-    evaluator="nix"
-fi
+# What builds the configuration: "nix" (default) or "iets" (--iets).
+# iets 0.3.0 cannot evaluate every config here yet (IFD through
+# builtins.path, fetchTree without narHash), so it stays opt-in.
+evaluator="nix"
 
 die_usage() {
     usage >&2
