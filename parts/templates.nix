@@ -1,5 +1,10 @@
 { ... }: {
     flake.templates = {
+        cad = {
+            path = ../templates/cad;
+            description = "OpenSCAD 3D-printing models with render and printability-check scripts";
+        };
+
         golang = {
             path = ../templates/golang;
             description = "Go application with a Nix dev shell and gomod2nix packaging";
