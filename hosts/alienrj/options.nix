@@ -98,6 +98,14 @@ in
                 };
             };
             kdeconnect.enable = true;
+            # Bambu Lab P2S Combo.
+            printing_3d = {
+                enable = true;
+                slicers = [
+                    pkgs.orca-slicer
+                    pkgs.bambu-studio
+                ];
+            };
         };
 
         # Various Services
