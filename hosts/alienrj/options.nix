@@ -247,6 +247,18 @@ in
             vpn.mullvad.enable = true;
             gaming.enable = false;
             revc.enable = true;
+            cad = {
+                enable = true;
+                solidcraft = {
+                    enable = true;
+                    # Not in the nixpkgs pin yet.
+                    package = pkgs_unstable_small.solidcraft;
+                    mcp = {
+                        enable = true;
+                        allowed_paths = [ "${user.homedir}/work/side_projects/3d_models" ];
+                    };
+                };
+            };
             ai = {
                 enable = true;
                 mcpServers = {

@@ -2,6 +2,7 @@
     imports = [
         ../ai/system.nix
         ../browsers/system.nix
+        ../cad/system.nix
         ../communication/system.nix
         ../data-protection/system.nix
         ../desktop/system.nix
