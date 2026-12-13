@@ -304,7 +304,15 @@
                             kb_options = "caps:swapescape",
                             repeat_rate = 50,
                             repeat_delay = 220,
+                            -- macOS-style focus: hover sends pointer/scroll events
+                            -- only; keyboard focus moves on click.
                             follow_mouse = 2,
+                            -- Default (1) still moves keyboard focus on hover when
+                            -- crossing between tiled and floating windows.
+                            float_switch_override_focus = 0,
+                            -- The click that focuses a window only focuses it; it
+                            -- is not forwarded to the app.
+                            swallow_focus_click = true,
                             scroll_factor = ${toString biryani_deskenvs.hyprland.mouse_scroll_factor},
                             touchpad = {
                               disable_while_typing = true,
