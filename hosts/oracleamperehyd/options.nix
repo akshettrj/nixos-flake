@@ -34,6 +34,7 @@ in
             pulseaudio.enable = false;
             graphics.enable = false;
             iphone.enable = false;
+            logitech.enable = false;
         };
 
         # Various Services

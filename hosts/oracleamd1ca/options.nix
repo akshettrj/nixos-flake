@@ -42,6 +42,7 @@ in
             nvidia.enable = false;
             pulseaudio.enable = false;
             iphone.enable = false;
+            logitech.enable = false;
         };
 
         # Various Services

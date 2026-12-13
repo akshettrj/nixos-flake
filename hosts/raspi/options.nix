@@ -30,6 +30,7 @@ in
             nvidia.enable = false;
             graphics.enable = true;
             iphone.enable = false;
+            logitech.enable = false;
         };
 
         # Various Services

@@ -98,6 +98,11 @@ in
                 };
             };
             kdeconnect.enable = true;
+            # Logitech mice/keyboards via HID++.
+            logitech = {
+                enable = true;
+                package = pkgs.openlogi;
+            };
             # Bambu Lab P2S Combo.
             printing_3d = {
                 enable = true;
