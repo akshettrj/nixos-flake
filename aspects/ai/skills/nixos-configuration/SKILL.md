@@ -6,7 +6,7 @@ description: Manage the dendritic NixOS config and Home Manager flake, not any o
 # Dendritic Nix Flake
 
 This repository is a `flake-parts` NixOS and Home Manager configuration at
-`~/.config/dendritic-nix`.
+`~/.config/nixos-flake`.
 
 ## Shape
 
