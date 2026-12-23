@@ -2,6 +2,7 @@
 inputs.mcp_python.skills
 // {
     nixos-configuration = ./skills/nixos-configuration;
+    personal-knowledgebase = ./skills/personal-knowledgebase;
     cavecrew = "${inputs.caveman_skill}/skills/cavecrew";
     caveman = "${inputs.caveman_skill}/skills/caveman";
     caveman-commit = "${inputs.caveman_skill}/skills/caveman-commit";
