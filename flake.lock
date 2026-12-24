@@ -2146,17 +2146,17 @@
     "ponytail_skill": {
       "flake": false,
       "locked": {
-        "lastModified": 1795314718,
-        "narHash": "sha256-5m6JW3U6EMYUg4YVLh7nRRTWGY3shrFQ0wK0bediVFc=",
+        "lastModified": 1797270297,
+        "narHash": "sha256-HEOaEVuNmyjMYNSpZwHJxjfgYRbBqvaqqzYOs4zl7g8=",
         "owner": "DietrichGebert",
         "repo": "ponytail",
-        "rev": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+        "rev": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
         "type": "github"
       },
       "original": {
         "owner": "DietrichGebert",
         "repo": "ponytail",
-        "rev": "ebd8654c2c627f721eb8f9c0d1bd4090a29f9e10",
+        "rev": "c01848810e995f356b91dfcf5d1d24fa8c5dda67",
         "type": "github"
       }
     },
