@@ -1491,6 +1491,23 @@
         "type": "github"
       }
     },
+    "mattpocock_skills": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1798036231,
+        "narHash": "sha256-UxnLdzz4tYBNmHkEO561veiUpxpR4iMlgHQL5dLLuTw=",
+        "owner": "mattpocock",
+        "repo": "skills",
+        "rev": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+        "type": "github"
+      },
+      "original": {
+        "owner": "mattpocock",
+        "repo": "skills",
+        "rev": "688f28b1fffc493a91d0d92f4a41ec1a8a853194",
+        "type": "github"
+      }
+    },
     "mcp_python": {
       "inputs": {
         "nixpkgs": [
@@ -2296,6 +2313,7 @@
         "iets": "iets",
         "improve_skill": "improve_skill",
         "llm-agents": "llm-agents",
+        "mattpocock_skills": "mattpocock_skills",
         "mcp_python": "mcp_python",
         "merge_game": "merge_game",
         "neovim": "neovim",

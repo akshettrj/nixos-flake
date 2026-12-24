@@ -53,7 +53,9 @@
                                 "gopls-lsp@claude-plugins-official" = true;
                                 "rust-analyzer-lsp@claude-plugins-official" = true;
                                 "frontend-design@claude-plugins-official" = true;
-                                "mattpocock-skills@claude-plugins-official" = true;
+                                # Vendored in ./skills.nix. An explicit false, because the settings
+                                # merge keeps runtime keys that are merely removed here.
+                                "mattpocock-skills@claude-plugins-official" = false;
                                 "codex@openai-codex" = true;
                             };
                             extraKnownMarketplaces = {

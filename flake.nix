@@ -141,6 +141,13 @@
             flake = false;
         };
 
+        # Pinned to a vetted commit; bump the rev deliberately after re-reviewing.
+        # aspects/ai/skills.nix installs every skill its plugin.json publishes.
+        mattpocock_skills = {
+            url = "github:mattpocock/skills/688f28b1fffc493a91d0d92f4a41ec1a8a853194";
+            flake = false;
+        };
+
         llm-agents.url = "github:numtide/llm-agents.nix";
 
         # Rust re-implementation of the Nix client, behind the deploy commands'

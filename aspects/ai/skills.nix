@@ -1,5 +1,19 @@
 { inputs, ... }:
+let
+    # Skills a Claude plugin repo publishes, keyed by directory name. Reading
+    # the manifest leaves out the repo's unpublished and in-progress skills.
+    pluginSkills =
+        src:
+        builtins.listToAttrs (
+            map (path: {
+                name = baseNameOf path;
+                value = "${src}/${path}";
+            }) (builtins.fromJSON (builtins.readFile "${src}/.claude-plugin/plugin.json")).skills
+        );
+in
 inputs.mcp_python.skills
+# Left out: unprefixed, it would shadow Claude Code's built-in /code-review.
+// removeAttrs (pluginSkills inputs.mattpocock_skills) [ "code-review" ]
 // {
     nixos-configuration = ./skills/nixos-configuration;
     personal-knowledgebase = ./skills/personal-knowledgebase;
