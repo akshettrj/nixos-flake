@@ -74,7 +74,10 @@ in
         };
 
         hardware = {
-            bluetooth.enable = true;
+            bluetooth = {
+                enable = true;
+                battery_bridge.enable = true;
+            };
             pulseaudio.enable = false;
             nvidia = {
                 enable = true;

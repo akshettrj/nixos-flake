@@ -1,6 +1,7 @@
 { ... }: {
     imports = [
         ./bluetooth.nix
+        ./bluetooth-battery
         ./graphics.nix
         ./iphone.nix
         ./kdeconnect.nix
