@@ -68,6 +68,7 @@ in
     # (here for the NixOS graph, and vnc.nix for the home graph) to avoid
     # re-declaring the schema.
     imports = [
+        ./bars/waybar-bluetooth-options.nix
         ./environments/wayland/vnc-options.nix
         ./screenlocks/hyprlock-media-options.nix
     ];

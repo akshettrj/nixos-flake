@@ -149,6 +149,29 @@
                     esac
                 '';
 
+            bluetooth_signal = 9;
+            bluetooth_script = pkgs.writeShellApplication {
+                # Must not contain "waybar": the script signals Waybar by process name
+                # and would otherwise signal, and so kill, itself.
+                name = "bluetooth-cycler";
+                runtimeInputs = [
+                    pkgs.coreutils
+                    pkgs.jq
+                    pkgs.procps
+                    pkgs.systemd
+                ];
+                runtimeEnv = {
+                    DEVICE_PREFERENCE = builtins.toJSON biryani_bars.waybar.bluetooth.device_preference;
+                    REFRESH_SIGNAL = toString bluetooth_signal;
+                };
+                # DEVICE_PREFERENCE holds JSON, so its quotes are meant literally.
+                excludeShellChecks = [
+                    "SC2089"
+                    "SC2090"
+                ];
+                text = builtins.readFile ./waybar-bluetooth.sh;
+            };
+
             waybar_pkg =
                 if biryani_bars.waybar.use_official_package then
                     inputs.waybar.packages."${pkgs.stdenv.hostPlatform.system}".waybar
@@ -417,6 +440,23 @@
                                     tooltip = "Notifications";
                                 };
                         }
+                        // lib.optionalAttrs biryani_hw.bluetooth.enable {
+                            "custom/bluetooth" =
+                                let
+                                    bluetooth = lib.getExe bluetooth_script;
+                                in
+                                {
+                                    exec = "${bluetooth} status";
+                                    return-type = "json";
+                                    interval = 5;
+                                    signal = bluetooth_signal;
+                                    on-click = "${bluetooth} next";
+                                    on-click-right = "${pkgs.blueman}/bin/blueman-manager";
+                                    on-scroll-up = "${bluetooth} next";
+                                    on-scroll-down = "${bluetooth} prev";
+                                    tooltip = true;
+                                };
+                        }
                         // lib.optionalAttrs biryani_bars.waybar.awcc.enable {
                             "custom/awcc" = {
                                 exec = "${awcc_mode_script}/bin/awcc_mode status";
@@ -469,6 +509,10 @@
                                 ]
                                 ++ [
                                     "network"
+                                    "custom/separator"
+                                ]
+                                ++ lib.optionals biryani_hw.bluetooth.enable [
+                                    "custom/bluetooth"
                                     "custom/separator"
                                 ]
                                 ++ lib.optionals biryani_bars.waybar.awcc.enable [

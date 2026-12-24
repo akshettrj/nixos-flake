@@ -467,6 +467,7 @@ in
                     tray_spacing = 9;
                     is_laptop = true;
                     awcc.enable = true;
+                    bluetooth.device_preference = [ "JBL Flip 7" ];
                     systemd_target = "hyprland-session.target";
                 };
             };

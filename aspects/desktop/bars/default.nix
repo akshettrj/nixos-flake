@@ -2,6 +2,7 @@
     imports = [
         ./quickshell
         ./waybar.nix
+        ./waybar-bluetooth-options.nix
     ];
 
     options.biryani = {
